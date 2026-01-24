@@ -129,8 +129,8 @@ class AccountManagerApp(App):
             status_content.append(f"Username: {current_account.username}")
             status_content.append(f"Email: {current_account.email}")
             status_content.append("")
-            status_content.append("SSH Key: " + ("✓ Configured" if current_account.ssh_key_path else "✗ Not configured"))
-            status_content.append("GPG Key: " + ("✓ Configured" if current_account.gpg_key_id else "✗ Not configured"))
+            status_content.append("SSH Key: " + ("✓ Configured" if current_account.ssh_key_path else "MISSING Not configured"))
+            status_content.append("GPG Key: " + ("✓ Configured" if current_account.gpg_key_id else "MISSING Not configured"))
         else:
             status_content.append("Active Account: None detected")
             status_content.append("No matching rules or configuration found.")
@@ -144,7 +144,7 @@ class AccountManagerApp(App):
             rules_content = ["\nMatching Rules:"]
             
             for rule, matches in matching_rules:
-                status = "✓" if matches else "✗"
+                status = "✓" if matches else "MISSING"
                 rules_content.append(f"{status} {rule.pattern} -> {rule.account_name}")
             
             rules_text.update("\n".join(rules_content))

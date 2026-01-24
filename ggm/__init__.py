@@ -1,3 +1,3 @@
-"""GitHub Account Manager - A TUI tool for managing multiple GitHub accounts."""
+"""GitHub Account Manager - Multi-account GitHub management with TUI."""
 
-__version__ = "0.1.0"
+from ._version import __version__
