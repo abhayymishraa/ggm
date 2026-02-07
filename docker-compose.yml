@@ -1,0 +1,36 @@
+version: '3.8'
+
+# Simple docker-compose for GGM Web App
+# Just the backend API and optional frontend - no database needed!
+
+services:
+  # Backend API - wraps the GGM CLI with a REST API
+  backend:
+    build:
+      context: ./web_app/api
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - GGM_LOG_LEVEL=INFO
+    volumes:
+      # Mount your GGM config (the JSON file)
+      - ~/.config/ggm:/root/.config/ggm
+      # Mount GPG keys for key management
+      - ~/.gnupg:/root/.gnupg:ro
+      # Mount SSH keys for SSH management
+      - ~/.ssh:/root/.ssh:ro
+    restart: unless-stopped
+
+  # Frontend (optional) - React UI for managing GGM
+  frontend:
+    build:
+      context: ./web_app/frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - VITE_API_URL=http://localhost:8000
+    depends_on:
+      - backend
+    restart: unless-stopped
